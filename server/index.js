@@ -12,6 +12,13 @@ exports.deployment = async ({ start } = {}) => {
     if (start) {
         await Exiting.createManager(server).start();
         server.log(['start'], `Server started at ${server.info.uri}`);
+
+        const { rabbitmqService } = server.services();
+
+        if (rabbitmqService) {
+            rabbitmqService.initializeConsumer().catch(err => console.error('Erreur init RabbitMQ:', err));
+        }
+
         return server;
     }
 
